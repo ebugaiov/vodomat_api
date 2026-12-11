@@ -6,7 +6,7 @@ from fastapi import HTTPException, status
 
 from core import config
 from .base import BaseService
-from models import OrderPayGate
+from models import OrderPayGate, PayGateStatus
 
 
 class OrderPayGateService(BaseService):
@@ -118,7 +118,7 @@ class OrderPayGateService(BaseService):
             'message': message
         }
         response_data = await self._post_to_gateway(method, data)
-        if response_data[0].get('status') not in ('RETURN', 'REJECTED'):
+        if response_data[0].get('status') not in (PayGateStatus.RETURN, PayGateStatus.REJECTED):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail='Refund failed by Portmone Service'

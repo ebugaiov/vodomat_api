@@ -3,6 +3,8 @@ from typing import Optional
 from datetime import datetime
 from decimal import Decimal
 
+from models import PayGateStatus
+
 
 class OrderSchema(BaseModel):
     id_payment_gateway: int
@@ -12,7 +14,7 @@ class OrderSchema(BaseModel):
     time_payment_gateway: Optional[datetime]
     time_server: Optional[datetime]
     status_purchase: int
-    status_payment_gateway: str
+    status_payment_gateway: PayGateStatus
     status_server: Optional[int]
     money_purchase: Decimal
     money_payment_gateway: Decimal

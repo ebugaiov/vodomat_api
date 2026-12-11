@@ -6,6 +6,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, Field, field_validator, computed_field
 
+from .order_pay_gate import PayGateStatus
+
 
 class Order(BaseModel):
     id_payment_gateway: int = Field(..., validation_alias='order_pay_gate_id')
@@ -15,7 +17,7 @@ class Order(BaseModel):
     time_payment_gateway: Optional[datetime] = Field(None, validation_alias='order_pay_gate_time')
     time_server: Optional[datetime] = Field(None, validation_alias='order_server_time')
     status_purchase: int = Field(..., validation_alias='order_app_status')
-    status_payment_gateway: str = Field(..., validation_alias='order_pay_gate_status')
+    status_payment_gateway: PayGateStatus = Field(..., validation_alias='order_pay_gate_status')
     status_server: Optional[int] = Field(None, validation_alias='order_server_status')
     money_purchase: Decimal = Field(..., validation_alias='order_app_money')
     money_payment_gateway: Decimal = Field(..., validation_alias='order_pay_gate_money')
@@ -31,10 +33,10 @@ class Order(BaseModel):
     @property
     def error(self) -> bool:
         return \
-                (self.status_payment_gateway == 'PAYED' and self.status_server != 1
+                (self.status_payment_gateway == PayGateStatus.PAYED and self.status_server != 1
                  and self.status_purchase not in (1, 3)) \
                 or \
-                (self.status_payment_gateway == 'PAYED' and self.status_server == 1
+                (self.status_payment_gateway == PayGateStatus.PAYED and self.status_server == 1
                  and self.money_payment_gateway != self.money_server)
 
     @field_validator('*', mode='before')

@@ -10,6 +10,8 @@ from api.v1.services import OrderService, get_order_service
 from api.v1.schemas import OrderSchema, OrdersSchema, OrderRefundSchema
 from api.v1.schemas.request_params import OrderByQueryParamOrders, OrderDirectionQueryParam
 
+from models import PayGateStatus
+
 router = APIRouter(
     prefix='/order',
     tags=['order'],
@@ -27,7 +29,8 @@ async def read_all_by_period(
     orders = await order_service.get_all_by_period(start_period, end_period, order_by, order_direction)
     resp = {
         'count': len(orders),
-        'sum_pay_gate': sum([item.money_payment_gateway for item in orders if item.status_payment_gateway == 'PAYED']),
+        'sum_pay_gate': sum([item.money_payment_gateway for item in orders
+                             if item.status_payment_gateway == PayGateStatus.PAYED]),
         'sum_server': sum([item.money_server for item in orders if item.status_server == 1]),
         'orders': orders
     }
