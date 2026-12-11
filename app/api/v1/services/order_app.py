@@ -5,13 +5,13 @@ import datetime
 
 from fastapi import Depends
 
-from sqlalchemy import select, and_, func
+from sqlalchemy import select, and_, func, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from db import get_async_session_app
 
 from .base import BaseService
-from models import Purchase, OrderApp
+from models import Purchase, OrderApp, PurchaseStatus
 
 
 class OrderAppService(BaseService):
@@ -35,6 +35,13 @@ class OrderAppService(BaseService):
             await self._get_db_item_by_field(self.model_db_class, 'payment_gateway_id', pay_gate_id)
         )
     
+    async def get_active_orders_count(self) -> int:
+        query = select(func.count(Purchase.id)).where(
+            Purchase.status.in_([PurchaseStatus.CREATED, PurchaseStatus.IN_PROGRESS]),
+            Purchase.created_at >= func.now() - text('INTERVAL 8 MINUTE'),
+        )
+        return (await self.db_session.execute(query)).scalar_one()
+
     async def update_item(self, search_field: str, field_value: Any, new_data: dict) -> OrderApp:
         item = await self._get_db_item_by_field(self.model_db_class, search_field, field_value)
         

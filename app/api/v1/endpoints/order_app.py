@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Query, Path
 from api.v1.security import get_current_user
 
 from api.v1.services import OrderAppService, get_order_app_service
-from api.v1.schemas import OrderAppSourceSchema, OrderAppSchema
+from api.v1.schemas import OrderAppSourceSchema, OrderAppSchema, ActiveOrdersSchema
 
 router = APIRouter(
     prefix='/order_app',
@@ -30,6 +30,13 @@ async def read_all_app_by_period(
         'app_orders': app_orders
     }
     return resp
+
+
+@router.get('/active-orders', response_model=ActiveOrdersSchema)
+async def read_active_orders_count(
+        order_app_service: OrderAppService = Depends(get_order_app_service)) -> ActiveOrdersSchema:
+    active_orders = await order_app_service.get_active_orders_count()
+    return {'active_orders': active_orders}
 
 
 @router.get('/{item_id}')

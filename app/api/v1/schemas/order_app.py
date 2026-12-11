@@ -22,3 +22,7 @@ class OrderAppSourceSchema(BaseModel):
     refund: int
     not_refund: int
     app_orders: list[OrderAppSchema]
+
+
+class ActiveOrdersSchema(BaseModel):
+    active_orders: int

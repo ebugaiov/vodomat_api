@@ -14,7 +14,7 @@ from .statistic import StatisticSchema, StatisticLinesSchema
 from .issue import IssueSchema, IssuesSchema
 
 from .order_server import OrderServerSchema, OrderServerSourceSchema
-from .order_app import OrderAppSchema, OrderAppSourceSchema
+from .order_app import OrderAppSchema, OrderAppSourceSchema, ActiveOrdersSchema
 from .order_pay_gate import OrderPayGateSchema, OrderPayGateSourceSchema
 
 from .order import OrderSchema, OrdersSchema, OrderRefundSchema
