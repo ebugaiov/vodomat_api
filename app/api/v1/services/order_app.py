@@ -38,7 +38,7 @@ class OrderAppService(BaseService):
     async def get_active_orders_count(self) -> int:
         query = select(func.count(Purchase.id)).where(
             Purchase.status.in_([PurchaseStatus.CREATED, PurchaseStatus.IN_PROGRESS]),
-            Purchase.created_at >= func.now() - text('INTERVAL 8 MINUTE'),
+            Purchase.created_at >= func.now() - text('INTERVAL 6 MINUTE'),
         )
         return (await self.db_session.execute(query)).scalar_one()
 
